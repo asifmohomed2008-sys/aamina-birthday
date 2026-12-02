@@ -1,171 +1,97 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f7c5d6">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A little surprise for Aamina 💗</title>
 <style>
-:root{--pink:#f7c5d6;--rose:#d85d88;--deep:#8e3158;--cream:#fff8fb;--ink:#61384a}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:linear-gradient(145deg,#fff8fb,#ffe4ed 55%,#f9d3e0);color:var(--ink);font-family:Georgia,"Times New Roman",serif;min-height:100vh;overflow-x:hidden}
-button{font:inherit;cursor:pointer}
-.page{width:min(100% - 28px,760px);margin:0 auto;padding:28px 0 60px}
-.hero{text-align:center;padding:26px 16px 18px}
-.eyebrow{letter-spacing:.22em;text-transform:uppercase;font:11px Arial,sans-serif;color:#a45472}
-h1{font-size:clamp(38px,9vw,68px);font-weight:normal;line-height:1.04;margin:12px 0;color:var(--deep)}
-.subtitle{font-size:17px;line-height:1.6;max-width:520px;margin:0 auto;color:#815366}
-.panel{background:rgba(255,255,255,.78);border:1px solid rgba(216,93,136,.2);border-radius:26px;padding:clamp(20px,5vw,36px);box-shadow:0 18px 50px rgba(142,49,88,.10);margin:18px 0;text-align:center}
-.primary,.secondary{border:0;border-radius:999px;padding:14px 24px;background:var(--rose);color:white;box-shadow:0 8px 20px #d85d8840;transition:.2s}
-.primary:hover,.secondary:hover{transform:translateY(-2px);filter:brightness(1.04)}
-.secondary{background:#fff;color:var(--deep);border:1px solid #efb6ca;box-shadow:none}
-.envelope-wrap{display:grid;place-items:center;min-height:230px;margin:12px auto 20px;perspective:900px}
-.envelope{position:relative;width:min(290px,80vw);height:178px;background:#f2a9c2;border-radius:9px;box-shadow:0 18px 35px #9b496333;cursor:pointer}
-.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,#f8c4d5,#e88eae);clip-path:polygon(0 0,50% 58%,100% 0);z-index:3;transform-origin:top;transition:transform .8s}
-.envelope:after{content:"";position:absolute;inset:0;background:linear-gradient(35deg,#e88eae,#f7bed0);clip-path:polygon(0 100%,50% 48%,100% 100%);z-index:2}
-.letter{position:absolute;left:9%;width:82%;height:140px;bottom:12px;background:#fffafc;border-radius:8px;padding:22px 10px;color:#a4476d;z-index:1;display:grid;place-items:center;font-size:21px;transition:transform .8s}
-.envelope.open:before{transform:rotateX(180deg);z-index:0}
-.envelope.open .letter{transform:translateY(-92px)}
-.heart{font-size:28px;color:#fff}
+body{margin:0;padding:22px;background:linear-gradient(145deg,#fff4f8,#f8cddd,#fff0f5);color:#713b55;font-family:Georgia,serif;text-align:center}
+main{max-width:650px;margin:auto}
+.panel{background:#ffffffd9;border-radius:25px;padding:25px;margin:18px 0;box-shadow:0 8px 30px #ad587b22}
+h1{font-size:42px;color:#bd527e}
+h2{color:#bd527e}
+button{border:0;border-radius:30px;padding:14px 23px;background:#d85d88;color:white;font-size:16px;margin:10px;cursor:pointer}
+input{padding:13px;border:1px solid #d88ba9;border-radius:12px;font-size:18px;width:150px;text-align:center}
 .hidden{display:none!important}
-.section-title{font-size:clamp(27px,6vw,38px);font-weight:normal;color:var(--deep);margin:0 0 12px}
-.copy{font-size:17px;line-height:1.75}
-.cake{position:relative;width:220px;height:185px;margin:25px auto 15px}
-.cake-base{position:absolute;bottom:10px;left:20px;width:180px;height:85px;border-radius:12px 12px 22px 22px;background:linear-gradient(#ffb5ca 0 20%,#f08eae 20%);box-shadow:inset 0 -10px #dc7095,0 10px 20px #a84a6c25}
-.cake-base:before{content:"";position:absolute;top:-12px;left:0;width:100%;height:26px;border-radius:50%;background:#fff0f5;border-bottom:5px solid #f5b3c9}
-.candle{position:absolute;bottom:94px;left:103px;width:14px;height:54px;border-radius:5px;background:repeating-linear-gradient(45deg,#fff 0 6px,#e98bab 6px 12px)}
-.flame{position:absolute;top:-25px;left:1px;width:12px;height:21px;background:radial-gradient(ellipse at 50% 70%,#fff6b0 0 20%,#ffb13d 50%,#ff7d58 75%);border-radius:50% 50% 45% 45%;filter:drop-shadow(0 0 9px #ffb34f);animation:flicker .7s infinite alternate}
-@keyframes flicker{to{transform:scale(.85) rotate(5deg);opacity:.8}}
-.cake.off .flame{display:none}
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
-.photo{min-height:150px;border:2px dashed #e8a2bb;border-radius:18px;background:linear-gradient(135deg,#fff1f6,#fbd5e2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;color:#a45b78;font:13px Arial,sans-serif;overflow:hidden}
-.photo img{width:100%;height:150px;object-fit:cover;border-radius:12px}
-.photo span{font-size:28px}
-.wish{padding:20px;border-radius:18px;background:#fff5f8;margin:14px 0;font-size:19px;line-height:1.7;animation:fade .6s ease}
-@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.dots{color:#d77a9a;letter-spacing:8px;font-size:20px}
-.footer{text-align:center;padding:24px 12px;color:#9a6077;font-size:14px}
-.sparkle{position:fixed;pointer-events:none;opacity:.5;animation:float 8s linear infinite;font-size:18px}
-@keyframes float{from{transform:translateY(105vh) rotate(0)}to{transform:translateY(-10vh) rotate(360deg)}}
-.small{font:12px Arial,sans-serif;color:#9d7183;line-height:1.6}
-@media(max-width:480px){.gallery{grid-template-columns:1fr 1fr}.photo{min-height:125px}.photo img{height:125px}.panel{border-radius:22px}}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gallery img{width:100%;height:180px;object-fit:cover;border-radius:15px}
+audio{width:100%;margin:15px 0}
+.cake{font-size:90px;margin:15px}
+.wish{font-size:19px;line-height:1.7}
 </style>
 </head>
 <body>
-<div class="sparkle" style="left:8%;animation-delay:-2s">♡</div><div class="sparkle" style="left:86%;animation-delay:-5s">✦</div><div class="sparkle" style="left:48%;animation-delay:-7s">♡</div>
-<main class="page">
-  <header class="hero">
-    <div class="eyebrow">A little something made just for you</div>
-    <h1>Happy Birthday,<br>Aamina <span>💗</span></h1>
-    <p class="subtitle">A tiny surprise, wrapped with lots of love.<br>Made by Aasif, just for you.</p>
-  </header>
+<main>
+<section class="panel" id="lock">
+<h1>💗 Aamina 💗</h1>
+<h2>A little surprise awaits you...</h2>
+<p>Enter your secret 4-digit password 🥺</p>
+<input id="pass" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
+<br><button onclick="unlock()">Unlock my surprise 💌</button>
+<p id="error"></p>
+</section>
 
-  <section class="panel" id="welcome">
-    <div class="eyebrow">Psst... you have a surprise</div>
-    <div class="envelope-wrap">
-      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open your birthday letter">
-        <div class="letter">For Aamina<br><span class="heart">♥</span></div>
-      </div>
-    </div>
-    <p class="copy">Tap the envelope to open your little surprise.</p>
-    <button class="primary" id="openBtn">Open my surprise 💌</button>
-  </section>
+<section class="hidden" id="surprise">
+<div class="panel">
+<h1>Happy Birthday,<br>Aamina! 🎂💗</h1>
+<p>A tiny surprise, wrapped with lots of love.</p>
+<p>Made by Aasif, just for you. 🫂</p>
+<div style="font-size:65px">💌</div>
+<button onclick="start()">Open your surprise</button>
+<audio id="song" controls loop preload="auto">
+<source src="Annakiliye%20-%20smith%20asher%20ft.%20dheekshitha%20edit%20audio.mp3" type="audio/mpeg">
+</audio>
+</div>
 
-  <section class="panel hidden" id="birthday">
-    <div class="eyebrow">Today is all about you</div>
-    <h2 class="section-title">Make a wish, Aamina ✨</h2>
-    <p class="copy">May your day be as soft, bright and beautiful as your smile.</p>
-    <div class="cake" id="cake"><div class="candle"><div class="flame"></div></div><div class="cake-base"></div></div>
-    <button class="primary" id="blowBtn">Blow the candles 🕯️</button>
-    <p class="small" id="cakeNote">Close your eyes, make a wish, then tap!</p>
-    <div style="margin-top:20px"><button class="secondary" id="toPhotos">See your memories ↓</button></div>
-  </section>
+<div class="panel">
+<h2>Make a wish, Aamina ✨</h2>
+<div class="cake" id="cake">🎂</div>
+<p id="cakeNote">Close your eyes and make a wish!</p>
+<button onclick="blow()">Blow the candles 🕯️</button>
+</div>
 
-  <section class="panel hidden" id="memories">
-    <div class="eyebrow">Little moments, big smiles</div>
-    <h2 class="section-title">Our photo corner 📸</h2>
-    <p class="copy">A few spaces waiting for your favourite memories.</p>
-    <div class="gallery">
-      <div class="photo"><span>🌷</span><b>Memory one</b><small>Add a photo here</small></div>
-      <div class="photo"><span>🦋</span><b>Memory two</b><small>Add a photo here</small></div>
-      <div class="photo"><span>🌸</span><b>Memory three</b><small>Add a photo here</small></div>
-      <div class="photo"><span>💗</span><b>Memory four</b><small>Add a photo here</small></div>
-    </div>
-    <p class="small">Before sharing the website, replace these placeholders with your own photos in the HTML file.</p>
-    <button class="secondary" id="toWishes">There is more for you →</button>
-  </section>
+<div class="panel">
+<h2>Our little memories 📸</h2>
+<div class="gallery">
+<img src="IMG-20260617-WA0014.jpg" alt="Memory 1">
+<img src="IMG-20260627-WA0030.jpg" alt="Memory 2">
+<img src="IMG-20260723-WA0022.jpg" alt="Memory 3">
+<img src="Picsart_26-12-02_12-29-42-480~2.png" alt="Memory 4">
+<img src="file_00000000a22071fabbc53225d21a0259.png" alt="Memory 5">
+</div>
+</div>
 
-  <section class="panel hidden" id="wishes">
-    <div class="eyebrow">A few words from Aasif</div>
-    <h2 class="section-title">Just for you, Aamina 💗</h2>
-    <div class="wish" id="wishText">You deserve all the happiness this world can hold.</div>
-    <div class="dots" id="wishDots">● ○ ○ ○</div>
-    <button class="primary" id="nextWish">Next little wish ✨</button>
-    <p class="small" style="margin-top:18px">Read each one slowly. Every word is sent with love.</p>
-  </section>
+<div class="panel">
+<h2>Just for you, Aamina 💗</h2>
+<p class="wish">May your days be filled with happiness, your dreams come true, and your smile never fade. You deserve all the beautiful things in this world. 🌷</p>
+<p class="wish">Thank you for being you. Keep shining, always. 🦋</p>
+</div>
 
-  <section class="panel hidden" id="final">
-    <div class="eyebrow">One last thing...</div>
-    <h2 class="section-title">Keep smiling, Aamina 🥹</h2>
-    <p class="copy">I hope this new chapter brings you peaceful days, beautiful surprises and a thousand reasons to smile.</p>
-    <div style="font-size:42px;margin:20px">💗 🌷 ✨</div>
-    <p class="copy"><i>With love, always,<br><b>Aasif</b></i></p>
-    <button class="secondary" id="again">Replay the surprise ↻</button>
-  </section>
-  <footer class="footer">Made with a little code and a lot of heart ♡</footer>
+<div class="panel">
+<h1>I love you 3000, Aamina 🫂💗</h1>
+<p>With love, always,<br><b>Aasif</b> ❤️</p>
+</div>
+</section>
 </main>
 <script>
-const sections=['birthday','memories','wishes','final'];
-function show(id){document.getElementById(id).classList.remove('hidden');document.getElementById(id).scrollIntoView({behavior:'smooth',block:'center'});}
-const envelope=document.getElementById('envelope');
-function openLetter(){envelope.classList.add('open');document.getElementById('openBtn').disabled=true;setTimeout(()=>show('birthday'),900);startMusic();}
-envelope.addEventListener('click',openLetter);
-envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});
-document.getElementById('openBtn').addEventListener('click',openLetter);
-
-// A gentle original chime melody made in-browser; starts only after the visitor taps.
-let audioCtx=null,musicTimer=null,musicOn=false;
-function startMusic(){
- if(musicOn)return; musicOn=true;
- try{
-  audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-  const notes=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,698.46];
-  let i=0;
-  function play(){
-   if(!musicOn||!audioCtx)return;
-   const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
-   osc.type='sine';osc.frequency.value=notes[i%notes.length];
-   gain.gain.setValueAtTime(0.0001,audioCtx.currentTime);
-   gain.gain.exponentialRampToValueAtTime(0.055,audioCtx.currentTime+.04);
-   gain.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+.55);
-   osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.58);
-   i++;musicTimer=setTimeout(play,650);
-  } play();
- }catch(e){}
+function unlock(){
+ if(document.getElementById('pass').value==='1213'){
+ document.getElementById('lock').classList.add('hidden');
+ document.getElementById('surprise').classList.remove('hidden');
+ }else{
+ document.getElementById('error').textContent='Wrong password. Try again 💗';
+ }
 }
-document.getElementById('blowBtn').addEventListener('click',()=>{
- document.getElementById('cake').classList.add('off');
- document.getElementById('cakeNote').textContent='Wish made! May it come true. 💗';
- document.getElementById('blowBtn').textContent='Wish sent ✨';
-});
-document.getElementById('toPhotos').addEventListener('click',()=>show('memories'));
-document.getElementById('toWishes').addEventListener('click',()=>show('wishes'));
-const wishes=[
- 'You deserve all the happiness this world can hold. Never forget how special you are. 💗',
- 'May every little dream in your heart find its way to you. 🌷',
- 'I hope you always find reasons to laugh, people who care, and moments worth remembering. ✨',
- 'Thank you for being you, Aamina. Keep shining in your own beautiful way. 🦋'
-];
-let wishIndex=0;
-document.getElementById('nextWish').addEventListener('click',()=>{
- wishIndex++;
- if(wishIndex<wishes.length){
-  document.getElementById('wishText').textContent=wishes[wishIndex];
-  document.getElementById('wishDots').textContent=['●','○','○','○'].map((x,i)=>i===wishIndex?'●':'○').join(' ');
- }else{show('final');}
-});
-document.getElementById('again').addEventListener('click',()=>location.reload());
+function start(){
+ const song=document.getElementById('song');
+ song.play().catch(()=>{});
+}
+function blow(){
+ document.getElementById('cake').textContent='🎂✨';
+ document.getElementById('cakeNote').textContent='Wish made! May it come true! 💗';
+}
 </script>
 </body>
 </html>
