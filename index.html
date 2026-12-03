@@ -4,20 +4,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little World of Love</title>
+<meta name="theme-color" content="#f9e8ed">
+<title>A Little Birthday Surprise ♡</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --rose: #bd6685;
-  --deep-rose: #98516f;
-  --pink: #f3c5d4;
-  --cream: #fff8f2;
-  --ink: #755363;
-  --gold: #c9a36d;
+  --pink: #d78da4;
+  --deep: #96566e;
+  --soft: #f9e8ed;
+  --cream: #fff9f4;
+  --ink: #634653;
 }
 
 * {
@@ -27,948 +26,780 @@
 html, body {
   margin: 0;
   width: 100%;
-  height: 100%;
+  min-height: 100%;
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--ink);
+  background: #f9e8ed;
 }
 
 body {
   overflow: hidden;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  color: var(--ink);
-  background: #fcecf2;
 }
 
 button, input {
   font: inherit;
 }
 
+button {
+  cursor: pointer;
+}
+
 .screen {
+  display: none;
   position: fixed;
   inset: 0;
   width: 100%;
-  height: 100vh;
-  height: 100dvh;
-  padding: 20px 18px;
-  display: flex;
+  height: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translateX(35px) scale(.985);
-  transition:
-    opacity .65s ease,
-    transform .75s cubic-bezier(.2,.7,.2,1),
-    visibility .75s;
   background:
-    radial-gradient(ellipse at 15% 12%, #ffffffc9, transparent 35%),
-    radial-gradient(ellipse at 90% 90%, #f4c8d7a0, transparent 40%),
-    linear-gradient(145deg, #fff5f5, #fbe6ee 52%, #f8e9df);
+    radial-gradient(ellipse at 15% 15%, rgba(255,255,255,.9), transparent 42%),
+    radial-gradient(ellipse at 85% 85%, rgba(231,178,194,.28), transparent 45%),
+    linear-gradient(145deg, #fff6f5, #f8e6eb 55%, #f4dce5);
 }
 
 .screen.active {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: translateX(0) scale(1);
-  z-index: 2;
+  display: flex;
+  animation: screenIn .8s ease both;
 }
 
-.screen.leaving {
-  opacity: 0;
-  transform: translateX(-35px) scale(.985);
-  z-index: 1;
-}
-
-.screen::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: .23;
-  background-image:
-    repeating-linear-gradient(
-      0deg,
-      transparent 0,
-      transparent 3px,
-      #b78d8b12 4px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      transparent 0,
-      transparent 4px,
-      #ffffff55 5px
-    );
+@keyframes screenIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .content {
-  position: relative;
-  z-index: 2;
   width: 100%;
-  max-width: 520px;
-  max-height: calc(100% - 65px);
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
-  scrollbar-width: none;
+  overflow-x: hidden;
+  padding: 28px 18px 22px;
+  text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 8px 4px;
+  scrollbar-width: thin;
+  scrollbar-color: #dca4b6 transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.content.top {
+  justify-content: flex-start;
 }
 
 .content::-webkit-scrollbar {
-  display: none;
+  width: 5px;
+}
+
+.content::-webkit-scrollbar-thumb {
+  background: #dca4b6;
+  border-radius: 20px;
 }
 
 h1, h2, p {
-  margin-top: 8px;
+  margin-top: 0;
 }
 
 h1 {
-  font-family: "Playfair Display", Georgia, serif;
-  font-weight: 500;
-  color: var(--deep-rose);
-  font-size: clamp(31px, 8vw, 46px);
-  line-height: 1.2;
-  text-align: center;
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(2.7rem, 10vw, 4.8rem);
+  color: var(--deep);
+  font-weight: 600;
+  line-height: 1.15;
+  margin-bottom: 15px;
 }
 
 h2 {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: 'Playfair Display', serif;
   font-weight: 500;
-  color: var(--deep-rose);
-  font-size: clamp(23px, 6vw, 30px);
-  text-align: center;
-  margin-bottom: 12px;
+  color: var(--deep);
+  font-size: clamp(1.55rem, 6vw, 2.2rem);
 }
 
 p {
-  font-size: 18px;
-  line-height: 1.55;
-  text-align: center;
+  font-size: clamp(1.15rem, 4.5vw, 1.4rem);
+  line-height: 1.65;
+}
+
+.small-script {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.8rem;
+  color: #ad6e84;
 }
 
 .eyebrow {
-  color: #b47b8d;
-  font-size: 12px;
-  letter-spacing: 4px;
+  letter-spacing: 3px;
   text-transform: uppercase;
+  font-size: .85rem;
+  color: #ae7b8d;
+  margin-bottom: 15px;
 }
 
-.small {
-  font-size: 15px;
-  color: #a5798b;
-}
-
-button {
-  border: 1px solid #dba4b8;
+.primary-btn, .secondary-btn {
+  border: 1px solid rgba(159, 91, 115, .35);
   border-radius: 40px;
-  padding: 12px 25px;
+  padding: 12px 27px;
+  margin: 8px;
   color: white;
-  background: linear-gradient(135deg, #d58ba6, #b96788);
-  box-shadow: 0 7px 18px #9b587328;
-  cursor: pointer;
-  font-size: 16px;
-  letter-spacing: .5px;
-  transition: transform .25s, box-shadow .25s;
+  background: linear-gradient(135deg, #d99bb0, #b86f89);
+  box-shadow: 0 7px 20px rgba(159, 91, 115, .18);
+  font-size: 1.15rem;
+  transition: transform .3s, box-shadow .3s;
 }
 
-button:active {
-  transform: scale(.95);
+.primary-btn:hover, .secondary-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(159, 91, 115, .25);
+}
+
+.secondary-btn {
+  color: var(--deep);
+  background: rgba(255,255,255,.65);
 }
 
 .navigation {
-  position: relative;
-  z-index: 5;
-  flex-shrink: 0;
-  width: 100%;
-  max-width: 520px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding-top: 10px;
+  flex: 0 0 auto;
+  padding: 9px 10px calc(12px + env(safe-area-inset-bottom));
+  text-align: center;
+  background: rgba(255, 246, 247, .78);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(185, 124, 145, .14);
 }
 
 .navigation button {
-  min-width: 98px;
-  padding: 10px 17px;
-  font-size: 15px;
+  font-size: 1rem;
+  padding: 9px 19px;
+  margin: 2px 5px;
 }
 
-.back-button {
-  color: #925b71;
-  background: #fff9f7;
-  border-color: #e8c2ce;
-  box-shadow: none;
+.heart {
+  color: #c77c96;
+  animation: heartbeat 1.8s ease-in-out infinite;
+  display: inline-block;
 }
 
-.step-count {
-  font-size: 13px;
-  letter-spacing: 2px;
-  color: #b47b8d;
+@keyframes heartbeat {
+  50% { transform: scale(1.2); }
 }
 
-/* Password screen: deliberately minimal */
-
+/* PASSWORD PAGE: ONLY THE INPUT IS VISIBLE */
 #screen1 {
-  background:
-    radial-gradient(ellipse at 50% 20%, #fffdfb, transparent 65%),
-    linear-gradient(145deg, #f9e8ee, #fff7f4);
-}
-
-#passwordForm {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
+  justify-content: center;
   align-items: center;
-  gap: 17px;
 }
 
-#passwordForm p {
-  margin: 0;
-  color: #a75e7b;
-  font-size: 19px;
+.password-wrap {
+  width: min(270px, 75vw);
+  margin: auto;
 }
 
-#pass {
-  width: 220px;
-  padding: 13px;
-  border: 1px solid #dba5b8;
-  border-radius: 8px;
-  background: #fffdfc;
-  font-size: 20px;
+#passwordInput {
+  width: 100%;
+  border: 1px solid rgba(176, 111, 137, .45);
+  background: rgba(255,255,255,.52);
+  border-radius: 18px;
+  padding: 15px 18px;
   text-align: center;
+  color: #89556b;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  letter-spacing: 8px;
   outline: none;
-  color: #80516a;
+  box-shadow: 0 8px 30px rgba(153, 91, 116, .09);
 }
 
-#pass:focus {
-  border-color: #b96c8a;
-  box-shadow: 0 0 0 3px #eecbd8;
+#passwordInput:focus {
+  border-color: #c17c97;
+  box-shadow: 0 0 0 4px rgba(193,124,151,.13);
 }
 
-/* Flower decorations */
+#passwordInput.shake {
+  animation: shake .35s ease;
+}
 
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  50% { transform: translateX(8px); }
+  75% { transform: translateX(-5px); }
+}
+
+/* FLOWERS AND PETALS */
 .flower {
   position: absolute;
-  width: 80px;
-  height: 80px;
+  width: 65px;
+  height: 65px;
+  opacity: .48;
   pointer-events: none;
-  z-index: 1;
-  opacity: .68;
   animation: flowerFloat 7s ease-in-out infinite;
 }
 
-.flower svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  filter: drop-shadow(0 5px 6px #bd799344);
-}
-
-.flower.one {
-  top: 7%;
-  left: -12px;
-}
-
-.flower.two {
-  right: -10px;
-  bottom: 11%;
-  width: 100px;
-  height: 100px;
-  animation-delay: -3s;
-}
-
-.flower.three {
-  top: 18%;
-  right: 7%;
-  width: 45px;
-  height: 45px;
-  animation-delay: -1s;
-}
+.flower.one { top: 5%; left: 4%; }
+.flower.two { bottom: 8%; right: 5%; animation-delay: -3s; }
+.flower.three { top: 18%; right: 5%; width: 42px; animation-delay: -1s; }
 
 @keyframes flowerFloat {
   0%, 100% { transform: translateY(0) rotate(-8deg); }
-  50% { transform: translateY(-15px) rotate(10deg); }
+  50% { transform: translateY(-13px) rotate(10deg); }
 }
 
-/* Falling petals */
+.petals {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
 
 .petal {
-  position: fixed;
-  z-index: 10;
-  top: -35px;
-  pointer-events: none;
-  color: #d68aa7;
-  opacity: .8;
-  animation: petalFall linear forwards;
-}
-
-@keyframes petalFall {
-  0% {
-    transform: translate3d(0, -5vh, 0) rotate(0deg);
-    opacity: 0;
-  }
-  10% { opacity: .8; }
-  100% {
-    transform: translate3d(35px, 110vh, 0) rotate(420deg);
-    opacity: 0;
-  }
-}
-
-/* Welcome */
-
-.welcome-ornament {
-  font-size: 25px;
-  letter-spacing: 12px;
-  color: #c88ca0;
-  margin: 12px;
-}
-
-.welcome-heart {
-  font-size: 43px;
-  animation: heartBeat 1.8s infinite;
-}
-
-@keyframes heartBeat {
-  0%, 100% { transform: scale(1); }
-  45% { transform: scale(1.15); }
-}
-
-/* Album */
-
-.album {
-  position: relative;
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #e6c5cb;
-  border-radius: 5px;
-  background:
-    radial-gradient(ellipse at top left, #fff, transparent 55%),
-    linear-gradient(135deg, #f8eee4, #f5e3e3);
-  box-shadow: 0 12px 30px #8d59631e;
-}
-
-.album::before {
-  content: "MEMORIES";
   position: absolute;
-  top: -9px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #f5e7e4;
-  color: #ad7588;
-  padding: 2px 15px;
-  letter-spacing: 3px;
-  font-size: 10px;
-  z-index: 2;
+  top: -30px;
+  width: 12px;
+  height: 17px;
+  border-radius: 80% 10% 80% 10%;
+  background: linear-gradient(135deg, #f6c8d5, #d98ca8);
+  opacity: .65;
+  animation: fall linear infinite;
 }
 
+@keyframes fall {
+  to { transform: translate3d(80px, 110vh, 0) rotate(600deg); }
+}
+
+/* WELCOME */
+.glow-card {
+  max-width: 520px;
+  width: 100%;
+  padding: 30px 22px;
+  border: 1px solid rgba(255,255,255,.85);
+  border-radius: 28px;
+  background: rgba(255,255,255,.48);
+  box-shadow: 0 15px 45px rgba(146, 83, 108, .1);
+  backdrop-filter: blur(8px);
+}
+
+/* PHOTO ALBUM */
 .album-grid {
   display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  grid-template-rows: repeat(2, minmax(90px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: min(100%, 620px);
+  margin: 15px auto 25px;
 }
 
-.photo-frame {
-  padding: 6px 6px 19px;
-  background: #fffdf9;
-  box-shadow: 0 4px 12px #684c5025;
-  transform: rotate(-2deg);
-  position: relative;
+.photo-card {
+  padding: 8px 8px 17px;
+  background: #fffdfb;
+  border-radius: 5px;
+  box-shadow: 0 7px 20px rgba(99, 70, 83, .15);
+  transform: rotate(-1.5deg);
+  transition: transform .4s;
 }
 
-.photo-frame:nth-child(2) {
-  transform: rotate(2deg);
+.photo-card:nth-child(even) {
+  transform: rotate(1.8deg);
 }
 
-.photo-frame:nth-child(3) {
-  transform: rotate(1deg);
+.photo-card:hover {
+  transform: rotate(0) scale(1.025);
 }
 
-.photo-frame:nth-child(4) {
-  transform: rotate(-2deg);
-}
-
-.photo-frame img {
-  width: 100%;
-  height: clamp(105px, 17vh, 145px);
-  object-fit: cover;
+.photo-card img {
   display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 3px;
+  background: #f3e1e7;
 }
 
-.photo-frame.hero {
-  grid-row: span 2;
-  transform: rotate(-1deg);
+.photo-card span {
+  display: block;
+  padding-top: 9px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.25rem;
+  color: #986176;
 }
 
-.photo-frame.hero img {
-  height: 100%;
-  min-height: 220px;
+/* MUSIC */
+.music-card {
+  width: min(100%, 420px);
+  padding: 25px 20px;
+  border-radius: 28px;
+  background: rgba(255,255,255,.55);
+  border: 1px solid white;
+  box-shadow: 0 12px 35px rgba(121, 73, 94, .1);
 }
-
-.photo-caption {
-  font-family: "Dancing Script", cursive;
-  color: #9d6b7c;
-  text-align: center;
-  font-size: 15px;
-  margin-top: 5px;
-}
-
-.album-bottom {
-  margin-top: 13px;
-  font-family: "Dancing Script", cursive;
-  font-size: 21px;
-  color: #b16d89;
-}
-
-/* Music */
 
 .vinyl {
-  width: 135px;
-  height: 135px;
+  width: 190px;
+  height: 190px;
+  margin: 15px auto 22px;
   border-radius: 50%;
   background:
-    radial-gradient(circle, #dca1b6 0 12%, #8b526d 13% 17%, transparent 18%),
-    repeating-radial-gradient(circle, #38303b 0 2px, #51444e 3px 5px);
-  box-shadow: 0 10px 25px #5e354a40;
-  margin: 15px;
-  animation: spin 7s linear infinite;
-  animation-play-state: paused;
+    radial-gradient(circle, #e9c4d0 0 9%, #694a59 10% 12%, transparent 13%),
+    repeating-radial-gradient(circle, #28232a 0 2px, #3e343d 3px 5px);
+  box-shadow: 0 9px 25px rgba(0,0,0,.2);
+  position: relative;
 }
 
 .vinyl.playing {
-  animation-play-state: running;
+  animation: spin 4s linear infinite;
 }
 
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
 
-.music-card {
-  width: 100%;
-  padding: 24px 16px;
-  border: 1px solid #e7c8d1;
-  border-radius: 18px;
-  background: #fffaf8bd;
-  box-shadow: 0 10px 25px #9e64701c;
-}
-
 audio {
   width: 100%;
-  max-width: 380px;
-  margin-top: 15px;
+  margin-top: 12px;
+  accent-color: #b86f89;
 }
 
-/* Cake */
-
+/* CAKE */
 .cake {
-  width: 205px;
-  height: 210px;
   position: relative;
-  margin: 0 auto;
-}
-
-.plate {
-  position: absolute;
-  bottom: 22px;
-  left: 10px;
-  width: 185px;
-  height: 15px;
-  border-radius: 50%;
-  background: linear-gradient(#fff, #e7d5d8);
-  box-shadow: 0 5px 12px #80506430;
-}
-
-.cake-base {
-  position: absolute;
-  bottom: 37px;
-  left: 37px;
-  width: 130px;
-  height: 74px;
-  border-radius: 8px 8px 15px 15px;
-  background: linear-gradient(90deg, #e990af, #ffc4d8, #e98eaf);
-  border-bottom: 9px solid #ca6e91;
-  box-shadow: inset 0 -8px 10px #d46f9530;
+  width: 210px;
+  height: 190px;
+  margin: 30px auto;
 }
 
 .cake-top {
   position: absolute;
-  bottom: 99px;
-  left: 37px;
-  width: 130px;
-  height: 30px;
+  width: 190px;
+  height: 55px;
+  left: 10px;
+  top: 50px;
   border-radius: 50%;
-  background: #ffd1df;
-  border: 3px solid #e99ab6;
+  background: #ffe4e9;
+  border: 3px solid #d998ae;
+  z-index: 2;
+}
+
+.cake-body {
+  position: absolute;
+  width: 190px;
+  height: 85px;
+  left: 10px;
+  top: 75px;
+  background: linear-gradient(90deg, #e5a9b9, #f5cbd5, #d98fa6);
+  border-radius: 0 0 18px 18px;
+  border-bottom: 8px solid #c77e98;
+}
+
+.cake-icing {
+  position: absolute;
+  width: 190px;
+  height: 24px;
+  left: 10px;
+  top: 75px;
+  border-radius: 0 0 50% 50%;
+  background: #fff1f2;
+  z-index: 3;
 }
 
 .candle {
   position: absolute;
-  bottom: 126px;
-  left: 96px;
-  width: 13px;
-  height: 39px;
-  border-radius: 3px;
-  background: repeating-linear-gradient(
-    45deg, #fff 0 5px, #d77d9d 5px 10px
-  );
+  width: 8px;
+  height: 43px;
+  left: 101px;
+  top: 13px;
+  background: repeating-linear-gradient(45deg, #fff 0 5px, #d88ba4 5px 10px);
+  z-index: 4;
 }
 
 .flame {
   position: absolute;
-  top: -25px;
-  left: -2px;
-  width: 17px;
-  height: 24px;
-  border-radius: 50% 50% 45% 45%;
-  background: #ffbd4a;
-  box-shadow: 0 0 22px #ffc34f;
-  animation: flameMove .45s infinite alternate;
+  left: 99px;
+  top: -9px;
+  width: 13px;
+  height: 22px;
+  border-radius: 50% 50% 50% 50%;
+  background: #ffc75e;
+  box-shadow: 0 0 20px #ffc75e;
+  animation: flicker .7s infinite alternate;
 }
 
-@keyframes flameMove {
-  from { transform: scale(1) rotate(-5deg); }
-  to { transform: scale(.83) rotate(5deg); }
+@keyframes flicker {
+  from { transform: scale(.9) rotate(-5deg); }
+  to { transform: scale(1.1) rotate(5deg); }
 }
 
-.cake.blown .flame {
-  display: none;
-}
-
-.cake-message {
-  min-height: 28px;
-  color: #b56c88;
-  font-family: "Dancing Script", cursive;
-  font-size: 22px;
-}
-
-/* Letter paper */
-
-.letter-paper {
-  width: 100%;
-  max-width: 470px;
-  padding: 22px 20px;
+/* LETTER */
+.letter {
+  width: min(100%, 650px);
+  padding: clamp(23px, 6vw, 43px);
+  margin: 10px auto 25px;
+  text-align: left;
+  color: #654c43;
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(255,255,255,.7), transparent 40%),
+    radial-gradient(ellipse at 85% 90%, rgba(191,151,113,.13), transparent 45%),
+    repeating-linear-gradient(0deg, rgba(133,99,69,.025) 0px, rgba(133,99,69,.025) 1px, transparent 1px, transparent 4px),
+    #fff6e8;
+  border: 1px solid #e6d3b8;
+  border-radius: 5px 18px 5px 18px;
+  box-shadow: 0 12px 32px rgba(94, 66, 57, .15);
   position: relative;
-  border: 1px solid #e5d2c1;
-  background:
-    radial-gradient(ellipse at 10% 5%, #ffffffb0, transparent 40%),
-    repeating-linear-gradient(
-      to bottom,
-      #fffaf0 0,
-      #fffaf0 29px,
-      #eaded1 30px
-    );
-  box-shadow: 0 12px 30px #76505a24;
-  text-align: left;
-  color: #6d5360;
 }
 
-.letter-paper::before,
-.letter-paper::after {
-  content: "✿";
+.letter::before {
+  content: "";
   position: absolute;
-  color: #d69caf;
-  font-size: 22px;
+  inset: 8px;
+  border: 1px solid rgba(174,133,99,.22);
+  pointer-events: none;
 }
 
-.letter-paper::before {
-  top: 5px;
-  right: 10px;
+.letter h2 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(2rem, 7vw, 2.8rem);
+  text-align: center;
+  color: #986b61;
+  margin-bottom: 20px;
 }
 
-.letter-paper::after {
-  bottom: 5px;
-  left: 10px;
+.letter p {
+  font-size: clamp(1.08rem, 4.2vw, 1.3rem);
+  line-height: 1.85;
+  margin-bottom: 17px;
+  position: relative;
 }
 
-.letter-paper p {
-  text-align: left;
-  font-size: 16px;
-  line-height: 1.82;
-  margin: 0 0 10px;
+.letter .dua {
+  text-align: center;
+  color: #8e6470;
+  font-style: italic;
+  padding: 15px 8px;
+  border-top: 1px solid rgba(174,133,99,.25);
+  border-bottom: 1px solid rgba(174,133,99,.25);
 }
 
-/* Final screen */
-
-#screen6 {
-  background:
-    radial-gradient(ellipse at 50% 35%, #fffdf9, transparent 55%),
-    linear-gradient(145deg, #f6e1e9, #fff7f0, #f1d6e1);
+.signature {
+  text-align: right;
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.8rem !important;
+  color: #a4677d;
 }
 
-.final-message {
-  font-family: "Dancing Script", cursive;
-  font-weight: 600;
-  font-size: clamp(38px, 10vw, 58px);
-  line-height: 1.3;
-  color: #b55f81;
-  text-shadow: 0 4px 15px #c47e9a40;
-  animation: finalReveal 2s ease both;
+/* FINAL */
+.final-heart {
+  font-size: 4.5rem;
+  color: #c77c96;
+  animation: heartbeat 1.8s infinite;
 }
 
-@keyframes finalReveal {
-  from {
-    opacity: 0;
-    transform: translateY(25px) scale(.92);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@media (max-height: 700px) {
-  .screen {
-    padding: 10px 14px;
-  }
-
-  .content {
-    max-height: calc(100% - 52px);
-  }
-
-  h1 {
-    font-size: 30px;
-    margin: 5px;
-  }
-
-  h2 {
-    font-size: 22px;
-    margin: 4px 0 9px;
-  }
-
-  p {
-    font-size: 15px;
-    margin: 5px 0;
-  }
-
-  .photo-frame img {
-    height: 100px;
-  }
-
-  .photo-frame.hero img {
-    min-height: 210px;
-  }
-
-  .navigation {
-    padding-top: 5px;
-  }
-
-  .letter-paper {
-    padding: 13px;
-  }
-
-  .letter-paper p {
-    font-size: 14px;
-    line-height: 1.6;
-  }
+@media (max-width: 380px) {
+  .content { padding: 20px 13px 16px; }
+  .album-grid { gap: 10px; }
+  .photo-card { padding: 6px 6px 12px; }
+  .navigation button { padding: 8px 14px; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- Reusable flower artwork -->
-<template id="flowerArtwork">
-  <svg viewBox="0 0 100 100" aria-hidden="true">
-    <g fill="#e9a8bd" stroke="#d58aa5" stroke-width="1.2">
-      <ellipse cx="50" cy="23" rx="13" ry="22"/>
-      <ellipse cx="50" cy="23" rx="13" ry="22" transform="rotate(72 50 50)"/>
-      <ellipse cx="50" cy="23" rx="13" ry="22" transform="rotate(144 50 50)"/>
-      <ellipse cx="50" cy="23" rx="13" ry="22" transform="rotate(216 50 50)"/>
-      <ellipse cx="50" cy="23" rx="13" ry="22" transform="rotate(288 50 50)"/>
+<!-- FLOWER ARTWORK -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="flowerArtwork" viewBox="0 0 100 100">
+    <g fill="#d98da7">
+      <ellipse cx="50" cy="23" rx="12" ry="23"/>
+      <ellipse cx="50" cy="77" rx="12" ry="23"/>
+      <ellipse cx="23" cy="50" rx="23" ry="12"/>
+      <ellipse cx="77" cy="50" rx="23" ry="12"/>
+      <ellipse cx="31" cy="31" rx="12" ry="22" transform="rotate(-45 31 31)"/>
+      <ellipse cx="69" cy="31" rx="12" ry="22" transform="rotate(45 69 31)"/>
+      <ellipse cx="31" cy="69" rx="12" ry="22" transform="rotate(45 31 69)"/>
+      <ellipse cx="69" cy="69" rx="12" ry="22" transform="rotate(-45 69 69)"/>
     </g>
-    <circle cx="50" cy="50" r="12" fill="#d5ad72"/>
-    <circle cx="46" cy="46" r="2" fill="#fff2d5"/>
-    <circle cx="55" cy="52" r="2" fill="#fff2d5"/>
-  </svg>
-</template>
+    <circle cx="50" cy="50" r="12" fill="#f8d88d"/>
+  </symbol>
+</svg>
 
-<!-- STEP 1: PASSWORD -->
+<div class="petals" id="petals"></div>
+
+<!-- SCREEN 1: PASSWORD ONLY -->
 <section class="screen active" id="screen1">
-  <div class="content">
-    <form id="passwordForm">
-      <p>Enter password</p>
-      <input
-        id="pass"
-        type="password"
-        inputmode="numeric"
-        maxlength="4"
-        autocomplete="off"
-        aria-label="Password"
-      >
-      <button type="submit">Enter</button>
-      <p>A surprise awaits...</p>
-    </form>
-  </div>
+  <form class="password-wrap" id="passwordForm">
+    <input
+      id="passwordInput"
+      type="password"
+      inputmode="numeric"
+      maxlength="4"
+      autocomplete="off"
+      aria-label="Password"
+    >
+  </form>
 </section>
 
-<!-- STEP 2: WELCOME -->
+<!-- SCREEN 2: BIRTHDAY GREETING -->
 <section class="screen" id="screen2">
-  <div class="flower one"><svg viewBox="0 0 100 100"><use href="#flowerArtwork"/></svg></div>
-  <div class="flower two"><svg viewBox="0 0 100 100"><use href="#flowerArtwork"/></svg></div>
-  <div class="flower three"><svg viewBox="0 0 100 100"><use href="#flowerArtwork"/></svg></div>
-
+  <svg class="flower one"><use href="#flowerArtwork"/></svg>
+  <svg class="flower two"><use href="#flowerArtwork"/></svg>
   <div class="content">
-    <div class="eyebrow">A day made for you</div>
-    <div class="welcome-ornament">✿ ✧ ✿</div>
-    <div class="welcome-heart">♡</div>
-    <h1>A Beautiful Day Begins...</h1>
-    <p>
-      A little world of memories, music and love
-      is waiting for you.
-    </p>
-    <p class="small">
-      Take a little journey through this special surprise.
-    </p>
-    <div class="welcome-ornament">✧ ❀ ✧</div>
-  </div>
-
-  <div class="navigation">
-    <span></span>
-    <span class="step-count">01 — 05</span>
-    <button onclick="nextStep(3)">Continue →</button>
+    <div class="eyebrow">A day as special as you</div>
+    <div class="small-script">To my dearest</div>
+    <h1>Happy Birthday,<br>Aamina!</h1>
+    <p>May your beautiful smile always shine brighter than a thousand stars. ✨</p>
+    <p class="small-script">With all my love, Aasif ♡</p>
+    <button class="primary-btn" onclick="nextStep(3)">Open your surprise ♡</button>
   </div>
 </section>
 
-<!-- STEP 3: PHOTO ALBUM -->
+<!-- SCREEN 3: WELCOME -->
 <section class="screen" id="screen3">
-  <div class="flower one"><svg viewBox="0 0 100 100"><use href="#flowerArtwork"/></svg></div>
-  <div class="flower two"><svg viewBox="0 0 100 100"><use href="#flowerArtwork"/></svg></div>
-
+  <svg class="flower one"><use href="#flowerArtwork"/></svg>
+  <svg class="flower three"><use href="#flowerArtwork"/></svg>
   <div class="content">
-    <div class="eyebrow">Little pieces of forever</div>
-    <h2>Our Memory Album</h2>
-
-    <div class="album">
-      <div class="album-grid">
-        <div class="photo-frame hero">
-          <img src="./IMG-20260617-WA0014.jpg" alt="Memory one">
-          <div class="photo-caption">A little moment ♡</div>
-        </div>
-
-        <div class="photo-frame">
-          <img src="./IMG-20260627-WA0030.jpg" alt="Memory two">
-          <div class="photo-caption">Sweet memories</div>
-        </div>
-
-        <div class="photo-frame">
-          <img src="./IMG-20260723-WA0022.jpg" alt="Memory three">
-          <div class="photo-caption">Always treasured</div>
-        </div>
-      </div>
-
-      <div class="album-bottom">A collection of little moments ♡</div>
-    </div>
-
-    <div class="album" style="margin-top:13px;padding:10px">
-      <div class="photo-frame" style="transform:rotate(-1deg)">
-        <img
-          src="./Picsart_26-12-02_12-29-42-480~2.png"
-          alt="Memory four"
-          style="height:100px;object-fit:contain"
-        >
-      </div>
-      <div class="photo-frame" style="margin-top:9px;transform:rotate(1deg)">
-        <img
-          src="./file_00000000a22071fabbc53225d21a0259.png"
-          alt="Memory five"
-          style="height:100px;object-fit:contain"
-        >
-      </div>
+    <div class="glow-card">
+      <div class="small-script">A little world made for you</div>
+      <h1>For You, Aamina</h1>
+      <p>Every little moment, every smile, and every memory we share means more to me than words could ever explain.</p>
+      <p>So here is a little collection of love, memories and duas. 💗</p>
+      <div class="heart" style="font-size:2rem">♡</div>
     </div>
   </div>
-
   <div class="navigation">
-    <button class="back-button" onclick="nextStep(2)">← Back</button>
-    <span class="step-count">02 — 05</span>
-    <button onclick="nextStep(4)">Continue →</button>
+    <button class="secondary-btn" onclick="nextStep(2)">Back</button>
+    <button class="primary-btn" onclick="nextStep(4)">Our memories →</button>
   </div>
 </section>
 
-<!-- STEP 4: MUSIC -->
+<!-- SCREEN 4: PHOTO ALBUM -->
 <section class="screen" id="screen4">
-  <div class="flower one"><svg viewBox="0 0 100 100"><use href="#flowerArtwork"/></svg></div>
-  <div class="flower two"><svg viewBox="0 0 100 100"><use href="#flowerArtwork"/></svg></div>
+  <div class="content top">
+    <div class="eyebrow">Little pieces of forever</div>
+    <h1>Our Memories</h1>
+    <p>Some moments become memories. Some memories become treasures. ♡</p>
 
+    <div class="album-grid">
+      <div class="photo-card">
+        <img src="./IMG-20260617-WA0014.jpg" alt="A beautiful memory" loading="eager">
+        <span>A lovely moment ♡</span>
+      </div>
+      <div class="photo-card">
+        <img src="./IMG-20260627-WA0030.jpg" alt="A special memory" loading="eager">
+        <span>One to remember ✨</span>
+      </div>
+      <div class="photo-card">
+        <img src="./IMG-20260723-WA0022.jpg" alt="A precious memory" loading="lazy">
+        <span>My favourite memories</span>
+      </div>
+      <div class="photo-card">
+        <img src="./Picsart_26-12-02_12-29-42-480~2.png" alt="A sweet memory" loading="lazy">
+        <span>Always close to my heart</span>
+      </div>
+      <div class="photo-card">
+        <img src="./file_00000000a22071fabbc53225d21a0259.png" alt="A memory together" loading="lazy">
+        <span>Forever special ♡</span>
+      </div>
+    </div>
+  </div>
+  <div class="navigation">
+    <button class="secondary-btn" onclick="nextStep(3)">Back</button>
+    <button class="primary-btn" onclick="nextStep(5)">A song for you →</button>
+  </div>
+</section>
+
+<!-- SCREEN 5: MUSIC -->
+<section class="screen" id="screen5">
+  <svg class="flower one"><use href="#flowerArtwork"/></svg>
   <div class="content">
-    <div class="eyebrow">A melody for this moment</div>
-    <h2>Our Little Melody</h2>
-
+    <div class="eyebrow">A melody for my favourite person</div>
+    <h1>Our Little Melody</h1>
     <div class="music-card">
       <div class="vinyl" id="vinyl"></div>
-      <h2 style="font-size:22px">A song to remember ♡</h2>
-      <p class="small">Let the melody fill this little moment.</p>
-
-      <audio id="song" controls loop preload="auto">
-        <source
-          src="./Annakiliye%20-%20smith%20asher%20ft.%20dheekshitha%20edit%20audio.mp3"
-          type="audio/mpeg"
-        >
+      <div class="small-script">A song that reminds me of you ♡</div>
+      <audio id="song" controls preload="metadata">
+        <source src="./Annakiliye%20-%20smith%20asher%20ft.%20dheekshitha%20edit%20audio.mp3" type="audio/mpeg">
         Your browser does not support audio.
       </audio>
-
-      <p class="small">Press play if the music doesn't start automatically.</p>
+      <p style="font-size:1rem;margin-top:15px">Press play and let the melody speak. 💗</p>
     </div>
   </div>
-
   <div class="navigation">
-    <button class="back-button" onclick="nextStep(3)">← Back</button>
-    <span class="step-count">03 — 05</span>
-    <button onclick="nextStep(5)">Continue →</button>
+    <button class="secondary-btn" onclick="nextStep(4)">Back</button>
+    <button class="primary-btn" onclick="nextStep(6)">Next surprise →</button>
   </div>
 </section>
 
-<!-- STEP 5: CAKE -->
-<section class="screen" id="screen5">
-  <div class="flower one"><svg viewBox="0 0 100 100"><use href="#flowerArtwork"/></svg></div>
-  <div class="flower two"><svg viewBox="0 0 100 100"><use href="#flowerArtwork"/></svg></div>
-
+<!-- SCREEN 6: CAKE -->
+<section class="screen" id="screen6">
+  <svg class="flower two"><use href="#flowerArtwork"/></svg>
   <div class="content">
     <div class="eyebrow">Make a beautiful wish</div>
-    <h2>A Birthday Wish</h2>
-    <p>Close your eyes and make a wish...</p>
-
-    <div class="cake" id="cake">
-      <div class="candle">
-        <div class="flame"></div>
-      </div>
+    <h1>A Cake Just for You</h1>
+    <div class="cake">
+      <div class="flame" id="flame"></div>
+      <div class="candle"></div>
       <div class="cake-top"></div>
-      <div class="cake-base"></div>
-      <div class="plate"></div>
+      <div class="cake-icing"></div>
+      <div class="cake-body"></div>
     </div>
-
-    <button id="blowButton" type="button">Blow the candles ♡</button>
-    <p class="cake-message" id="cakeMessage"></p>
+    <p>May Allah fill every chapter of your life with happiness, peace and endless blessings. Ameen. 🤍</p>
+    <button class="primary-btn" onclick="blowCandle()">Make a wish ♡</button>
+    <p id="wishMessage" class="small-script" aria-live="polite"></p>
   </div>
-
   <div class="navigation">
-    <button class="back-button" onclick="nextStep(4)">← Back</button>
-    <span class="step-count">04 — 05</span>
-    <button onclick="nextStep(6)">Continue →</button>
+    <button class="secondary-btn" onclick="nextStep(5)">Back</button>
+    <button class="primary-btn" onclick="nextStep(7)">A letter for you →</button>
   </div>
 </section>
 
-<!-- STEP 6: THE ONLY FINAL MESSAGE -->
-<section class="screen" id="screen6">
-  <div class="flower one"><svg viewBox="0 0 100 100"><use href="#flowerArtwork"/></svg></div>
-  <div class="flower two"><svg viewBox="0 0 100 100"><use href="#flowerArtwork"/></svg></div>
-  <div class="flower three"><svg viewBox="0 0 100 100"><use href="#flowerArtwork"/></svg></div>
+<!-- SCREEN 7: LETTER -->
+<section class="screen" id="screen7">
+  <div class="content top">
+    <div class="eyebrow">A little something from my heart</div>
+    <div class="letter">
+      <h2>A letter for you... Aamina ♡</h2>
 
+      <p>🎂 Happy birthday for my dearest, Aamina! ✨💗</p>
+
+      <p>Every day with you feels like a beautiful dream come true. You are my sunshine, my anchor, and my happiest thought.</p>
+
+      <p>Here are some of our beautiful memories we have shared... and I pray that Allah blesses us with countless more beautiful moments together.</p>
+
+      <p>I pray Allah fills your life with happiness, grants you good health, protects you from every harm, and makes every difficult day easy for you. May He bless your dreams, guide your steps, and grant you success in everything that is good for you.</p>
+
+      <p class="dua">May Allah bless you with endless barakah, beautiful patience, a peaceful heart, and a life filled with sakinah, mawaddah and rahmah. Ameen. 🤍</p>
+
+      <p>I pray that Allah keeps us close through goodness, guides us towards a beautiful halal future together, and grants us the best in this dunya and the akhirah. May our bond always grow with kindness, understanding, respect and faith. Ameen ya Rabb. 🥹</p>
+
+      <p>Thank you for being such a beautiful part of my life. I hope this new year brings you more reasons to smile, more dreams coming true, and more blessings than you could ever count.</p>
+
+      <p>I love you forever, Aamina. ♡</p>
+
+      <p class="signature">Always yours,<br>Aasif ♡</p>
+    </div>
+  </div>
+  <div class="navigation">
+    <button class="secondary-btn" onclick="nextStep(6)">Back</button>
+    <button class="primary-btn" onclick="nextStep(8)">One last thing →</button>
+  </div>
+</section>
+
+<!-- SCREEN 8: FINAL MESSAGE -->
+<section class="screen" id="screen8">
+  <svg class="flower one"><use href="#flowerArtwork"/></svg>
+  <svg class="flower two"><use href="#flowerArtwork"/></svg>
   <div class="content">
-    <div class="eyebrow">With all my heart</div>
-    <div class="welcome-ornament">✿ ✧ ❀ ✧ ✿</div>
-    <div class="final-message">I love 3000 Aamina ♡</div>
-    <div class="welcome-ornament">✧ 🌸 ✧</div>
+    <div class="eyebrow">Until forever</div>
+    <div class="final-heart">♡</div>
+    <h1>I love you 3000</h1>
+    <h2>Aamina ♡</h2>
+    <p>May Allah keep you smiling, safe, loved and blessed today and always.</p>
+    <p class="small-script">In every little prayer, you are remembered.</p>
+    <p style="font-size:1.5rem">Ameen. 🤍</p>
+    <div class="small-script">With endless love, Aasif</div>
+    <button class="secondary-btn" onclick="nextStep(2)">Read it again ♡</button>
   </div>
 </section>
 
 <script>
-const passwordForm = document.getElementById("passwordForm");
-const passwordInput = document.getElementById("pass");
-const song = document.getElementById("song");
-const vinyl = document.getElementById("vinyl");
-
 let currentStep = 1;
-let petalTimer = null;
 
-function nextStep(step) {
-  const current = document.getElementById("screen" + currentStep);
-  const next = document.getElementById("screen" + step);
+const passwordForm = document.getElementById('passwordForm');
+const passwordInput = document.getElementById('passwordInput');
+const song = document.getElementById('song');
+const vinyl = document.getElementById('vinyl');
 
-  if (!next || currentStep === step) return;
+function nextStep(number) {
+  const oldScreen = document.getElementById('screen' + currentStep);
+  const newScreen = document.getElementById('screen' + number);
 
-  current.classList.remove("active");
-  current.classList.add("leaving");
+  if (!newScreen) return;
 
-  next.classList.remove("leaving");
-  next.classList.add("active");
+  if (oldScreen) oldScreen.classList.remove('active');
 
-  currentStep = step;
+  currentStep = number;
+  newScreen.classList.add('active');
 
-  setTimeout(function() {
-    current.classList.remove("leaving");
-  }, 800);
+  const content = newScreen.querySelector('.content');
+  if (content) content.scrollTo({ top: 0, behavior: 'auto' });
 
-  if (step === 4) {
+  updatePetals();
+
+  if (number === 5) {
     tryPlaySong();
-  }
-
-  if (step === 6) {
-    stopPetals();
-  } else if (step > 1) {
-    startPetals();
   }
 }
 
-passwordForm.addEventListener("submit", function(event) {
+passwordForm.addEventListener('submit', function(event) {
   event.preventDefault();
 
-  if (passwordInput.value === "1213") {
+  if (passwordInput.value === '1213') {
+    passwordInput.blur();
     nextStep(2);
     tryPlaySong();
   } else {
-    passwordInput.value = "";
-    passwordInput.focus();
+    passwordInput.value = '';
+    passwordInput.classList.remove('shake');
+    void passwordInput.offsetWidth;
+    passwordInput.classList.add('shake');
   }
 });
 
 function tryPlaySong() {
-  song.play().then(function() {
-    vinyl.classList.add("playing");
-  }).catch(function() {
-    vinyl.classList.remove("playing");
-  });
-}
+  if (!song) return;
 
-song.addEventListener("play", function() {
-  vinyl.classList.add("playing");
-});
+  const attempt = song.play();
 
-song.addEventListener("pause", function() {
-  vinyl.classList.remove("playing");
-});
-
-document.getElementById("blowButton").addEventListener("click", function() {
-  document.getElementById("cake").classList.add("blown");
-  document.getElementById("cakeMessage").textContent =
-    "May your wish come true... ♡";
-});
-
-function startPetals() {
-  if (petalTimer) return;
-
-  const symbols = ["✿", "❀", "🌸", "✧", "♡"];
-
-  petalTimer = setInterval(function() {
-    if (currentStep === 1 || currentStep === 6) return;
-
-    const petal = document.createElement("div");
-    petal.className = "petal";
-    petal.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-    petal.style.left = Math.random() * 100 + "vw";
-    petal.style.fontSize = (14 + Math.random() * 17) + "px";
-    petal.style.animationDuration = (6 + Math.random() * 5) + "s";
-
-    document.body.appendChild(petal);
-
-    setTimeout(function() {
-      petal.remove();
-    }, 12000);
-  }, 900);
-}
-
-function stopPetals() {
-  if (petalTimer) {
-    clearInterval(petalTimer);
-    petalTimer = null;
+  if (attempt && typeof attempt.then === 'function') {
+    attempt.then(() => {
+      vinyl.classList.add('playing');
+    }).catch(() => {
+      vinyl.classList.remove('playing');
+    });
   }
-  document.querySelectorAll(".petal").forEach(function(petal) {
-    petal.remove();
-  });
 }
+
+song.addEventListener('play', function() {
+  vinyl.classList.add('playing');
+});
+
+song.addEventListener('pause', function() {
+  vinyl.classList.remove('playing');
+});
+
+song.addEventListener('ended', function() {
+  vinyl.classList.remove('playing');
+});
+
+function blowCandle() {
+  document.getElementById('flame').style.display = 'none';
+  document.getElementById('wishMessage').textContent =
+    'May all your beautiful duas come true. Ameen! ♡';
+}
+
+function updatePetals() {
+  const petals = document.getElementById('petals');
+
+  if (currentStep === 1) {
+    petals.innerHTML = '';
+    return;
+  }
+
+  if (petals.children.length > 0) return;
+
+  for (let i = 0; i < 18; i++) {
+    const petal = document.createElement('span');
+    petal.className = 'petal';
+    petal.style.left = Math.random() * 100 + '%';
+    petal.style.animationDuration = (7 + Math.random() * 9) + 's';
+    petal.style.animationDelay = (-Math.random() * 12) + 's';
+    petal.style.opacity = (0.3 + Math.random() * 0.5).toString();
+    petal.style.transform = 'scale(' + (0.6 + Math.random() * 0.8) + ')';
+    petals.appendChild(petal);
+  }
+}
+
+updatePetals();
 </script>
 
 </body>
