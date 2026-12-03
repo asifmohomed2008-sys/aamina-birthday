@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -169,15 +168,42 @@ p {
   50% { transform: scale(1.2); }
 }
 
-/* PASSWORD: ONLY THE EMPTY INPUT IS VISIBLE */
+/* PASSWORD PAGE */
 #screen1 {
   justify-content: center;
   align-items: center;
+  padding: 25px;
 }
 
 .password-wrap {
-  width: min(270px, 75vw);
+  width: min(310px, 85vw);
   margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 19px;
+}
+
+.password-surprise {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(2rem, 8vw, 2.7rem);
+  font-weight: 600;
+  color: #a65f7b;
+  text-align: center;
+  margin: 0 0 5px;
+  text-shadow: 0 3px 15px rgba(183, 111, 139, .15);
+  animation: surpriseIn 1.2s ease both;
+}
+
+@keyframes surpriseIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 #passwordInput {
@@ -207,6 +233,16 @@ p {
   25% { transform: translateX(-8px); }
   50% { transform: translateX(8px); }
   75% { transform: translateX(-5px); }
+}
+
+.password-btn {
+  width: 100%;
+  margin: 0;
+  padding: 13px 25px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: .5px;
 }
 
 /* FLOWERS */
@@ -501,6 +537,9 @@ audio {
 <!-- 1. PASSWORD -->
 <section class="screen active" id="screen1">
   <form class="password-wrap" id="passwordForm">
+
+    <p class="password-surprise">A little surprise for you... ♡</p>
+
     <input
       id="passwordInput"
       type="password"
@@ -510,6 +549,11 @@ audio {
       autocomplete="off"
       aria-label="Password"
     >
+
+    <button class="primary-btn password-btn" type="submit">
+      Enter ♡
+    </button>
+
   </form>
 </section>
 
@@ -708,7 +752,21 @@ passwordForm.addEventListener('submit', function(event) {
 
   if (passwordInput.value === '1213') {
     passwordInput.blur();
+
+    // Start the song directly from the user's button/keyboard interaction.
+    // This gives mobile browsers the best chance to allow autoplay.
+    const musicAttempt = song.play();
+
+    if (musicAttempt && typeof musicAttempt.then === 'function') {
+      musicAttempt.then(function() {
+        vinyl.classList.add('playing');
+      }).catch(function() {
+        vinyl.classList.remove('playing');
+      });
+    }
+
     nextStep(2);
+
   } else {
     passwordInput.value = '';
     passwordInput.classList.remove('shake');
@@ -716,20 +774,6 @@ passwordForm.addEventListener('submit', function(event) {
     passwordInput.classList.add('shake');
   }
 });
-
-function tryPlaySong() {
-  if (!song) return;
-
-  const attempt = song.play();
-
-  if (attempt && typeof attempt.then === 'function') {
-    attempt.then(function() {
-      vinyl.classList.add('playing');
-    }).catch(function() {
-      vinyl.classList.remove('playing');
-    });
-  }
-}
 
 song.addEventListener('play', function() {
   vinyl.classList.add('playing');
