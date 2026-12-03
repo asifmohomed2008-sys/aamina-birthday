@@ -3,95 +3,585 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A little surprise for Aamina 💗</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Birthday Surprise</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;padding:22px;background:linear-gradient(145deg,#fff4f8,#f8cddd,#fff0f5);color:#713b55;font-family:Georgia,serif;text-align:center}
-main{max-width:650px;margin:auto}
-.panel{background:#ffffffd9;border-radius:25px;padding:25px;margin:18px 0;box-shadow:0 8px 30px #ad587b22}
-h1{font-size:42px;color:#bd527e}
-h2{color:#bd527e}
-button{border:0;border-radius:30px;padding:14px 23px;background:#d85d88;color:white;font-size:16px;margin:10px;cursor:pointer}
-input{padding:13px;border:1px solid #d88ba9;border-radius:12px;font-size:18px;width:150px;text-align:center}
-.hidden{display:none!important}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.gallery img{width:100%;height:180px;object-fit:cover;border-radius:15px}
-audio{width:100%;margin:15px 0}
-.cake{font-size:90px;margin:15px}
-.wish{font-size:19px;line-height:1.7}
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+  font-family: Georgia, serif;
+  background: #fff0f5;
+  color: #75445a;
+}
+
+body {
+  overflow: hidden;
+}
+
+.screen {
+  display: none;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  padding: 22px 18px;
+  text-align: center;
+  background:
+    radial-gradient(circle at top, #fffafd, transparent 70%),
+    linear-gradient(145deg, #ffe5ef, #fff5f8, #fbd9e8);
+  position: relative;
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.content {
+  width: 100%;
+  max-width: 520px;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 8px 4px;
+  scrollbar-width: none;
+}
+
+.content::-webkit-scrollbar {
+  display: none;
+}
+
+h1 {
+  color: #c34f80;
+  font-size: clamp(29px, 8vw, 43px);
+  margin: 12px 0;
+}
+
+h2 {
+  color: #c34f80;
+  font-size: clamp(23px, 6vw, 30px);
+  margin: 8px 0 17px;
+}
+
+p {
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+.small-text {
+  color: #bd527e;
+  font-size: 15px;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 13px 27px;
+  background: #d96b98;
+  color: white;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 5px 14px #c65e8930;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+input {
+  width: 220px;
+  padding: 13px;
+  border: 1px solid #e8a3bd;
+  border-radius: 10px;
+  background: white;
+  font-size: 20px;
+  text-align: center;
+  outline: none;
+}
+
+#passwordForm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 17px;
+}
+
+#passwordForm p {
+  margin: 0;
+  color: #bd527e;
+  font-size: 18px;
+}
+
+/* Navigation */
+
+.navigation {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  flex-shrink: 0;
+}
+
+.navigation button {
+  min-width: 105px;
+}
+
+.back-button {
+  background: #e9a6bf;
+  color: #713e55;
+}
+
+.step-count {
+  color: #b85b80;
+  font-size: 13px;
+}
+
+/* Decorations */
+
+.heart {
+  font-size: 40px;
+  margin: 8px;
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.sparkles {
+  font-size: 25px;
+  letter-spacing: 8px;
+  margin: 10px;
+}
+
+/* Photo gallery */
+
+.photo-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.photo-grid img {
+  width: 100%;
+  height: clamp(105px, 19vh, 155px);
+  object-fit: cover;
+  border-radius: 13px;
+  box-shadow: 0 4px 12px #a95e7725;
+}
+
+.photo-grid img:nth-child(5) {
+  grid-column: 1 / -1;
+  height: clamp(100px, 17vh, 135px);
+  object-fit: contain;
+  background: #fffafd;
+}
+
+/* Music */
+
+.music-note {
+  font-size: 65px;
+  animation: musicMove 1.5s infinite alternate;
+}
+
+@keyframes musicMove {
+  to { transform: rotate(12deg) scale(1.1); }
+}
+
+audio {
+  width: 100%;
+  max-width: 370px;
+  margin: 18px auto;
+}
+
+/* Cake */
+
+.cake {
+  position: relative;
+  width: 200px;
+  height: 205px;
+  margin: 5px auto;
+}
+
+.plate {
+  position: absolute;
+  bottom: 23px;
+  left: 10px;
+  width: 180px;
+  height: 15px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 4px 10px #9f567730;
+}
+
+.cake-base {
+  position: absolute;
+  bottom: 38px;
+  left: 35px;
+  width: 130px;
+  height: 73px;
+  background: linear-gradient(#ffc3d7, #ee8eaf);
+  border-radius: 8px 8px 15px 15px;
+  border-bottom: 9px solid #d86c96;
+}
+
+.cake-top {
+  position: absolute;
+  bottom: 99px;
+  left: 35px;
+  width: 130px;
+  height: 30px;
+  background: #ffb7d0;
+  border-radius: 50%;
+  border: 3px solid #ed8caf;
+}
+
+.candle {
+  position: absolute;
+  bottom: 126px;
+  left: 94px;
+  width: 13px;
+  height: 39px;
+  background: repeating-linear-gradient(
+    45deg, #fff 0 5px, #ef91b1 5px 10px
+  );
+  border-radius: 3px;
+}
+
+.flame {
+  position: absolute;
+  top: -25px;
+  left: -2px;
+  width: 17px;
+  height: 23px;
+  border-radius: 50% 50% 45% 45%;
+  background: #ffb52e;
+  box-shadow: 0 0 18px #ffb52e;
+  animation: flicker .5s infinite alternate;
+}
+
+@keyframes flicker {
+  from { transform: scale(1) rotate(-5deg); }
+  to { transform: scale(.8) rotate(5deg); }
+}
+
+.cake.blown .flame {
+  display: none;
+}
+
+.cake-message {
+  min-height: 30px;
+  color: #c34f80;
+}
+
+/* Letter */
+
+.letter {
+  width: 100%;
+  max-width: 460px;
+  padding: 19px 18px;
+  border: 1px solid #ead6c9;
+  border-radius: 8px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #fffaf0 0,
+    #fffaf0 29px,
+    #eaded3 30px
+  );
+  box-shadow: 0 8px 22px #88536a20;
+  color: #654b4b;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.letter p {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.final-heart {
+  font-size: 65px;
+  animation: heartbeat 1.4s infinite;
+}
+
+@media (max-height: 650px) {
+  .screen {
+    padding: 10px 14px;
+  }
+
+  h1 {
+    font-size: 28px;
+    margin: 6px;
+  }
+
+  h2 {
+    font-size: 22px;
+    margin: 5px 0 10px;
+  }
+
+  p {
+    font-size: 14px;
+    margin: 6px 0;
+  }
+
+  .navigation {
+    margin-top: 9px;
+  }
+
+  .cake {
+    transform: scale(.8);
+    margin: -12px auto;
+  }
+
+  .letter {
+    padding: 12px;
+    line-height: 1.6;
+  }
+}
 </style>
 </head>
+
 <body>
-<main>
-<section class="panel" id="lock">
-<h1>💗 Aamina 💗</h1>
-<h2>A little surprise awaits you...</h2>
-<p>Enter your secret 4-digit password 🥺</p>
-<input id="pass" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
-<br><button onclick="unlock()">Unlock my surprise 💌</button>
-<p id="error"></p>
+
+<!-- STEP 1: PASSWORD -->
+<section class="screen active" id="screen1">
+  <div class="content">
+    <form id="passwordForm">
+      <p>Enter password</p>
+      <input
+        id="pass"
+        type="password"
+        inputmode="numeric"
+        maxlength="4"
+        autocomplete="off"
+        aria-label="Password"
+      >
+      <button type="submit">Enter</button>
+      <p>A surprise awaits...</p>
+    </form>
+  </div>
 </section>
 
-<section class="hidden" id="surprise">
-<div class="panel">
-<h1>Happy Birthday,<br>Aamina! 🎂💗</h1>
-<p>A tiny surprise, wrapped with lots of love.</p>
-<p>Made by Aasif, just for you. 🫂</p>
-<div style="font-size:65px">💌</div>
-<button onclick="start()">Open your surprise</button>
-<audio id="song" controls loop preload="auto">
-<source src="Annakiliye%20-%20smith%20asher%20ft.%20dheekshitha%20edit%20audio.mp3" type="audio/mpeg">
-</audio>
-</div>
-
-<div class="panel">
-<h2>Make a wish, Aamina ✨</h2>
-<div class="cake" id="cake">🎂</div>
-<p id="cakeNote">Close your eyes and make a wish!</p>
-<button onclick="blow()">Blow the candles 🕯️</button>
-</div>
-
-<div class="panel">
-<h2>Our little memories 📸</h2>
-<div class="gallery">
-<img src="IMG-20260617-WA0014.jpg" alt="Memory 1">
-<img src="IMG-20260627-WA0030.jpg" alt="Memory 2">
-<img src="IMG-20260723-WA0022.jpg" alt="Memory 3">
-<img src="Picsart_26-12-02_12-29-42-480~2.png" alt="Memory 4">
-<img src="file_00000000a22071fabbc53225d21a0259.png" alt="Memory 5">
-</div>
-</div>
-
-<div class="panel">
-<h2>Just for you, Aamina 💗</h2>
-<p class="wish">May your days be filled with happiness, your dreams come true, and your smile never fade. You deserve all the beautiful things in this world. 🌷</p>
-<p class="wish">Thank you for being you. Keep shining, always. 🦋</p>
-</div>
-
-<div class="panel">
-<h1>I love you 3000, Aamina 🫂💗</h1>
-<p>With love, always,<br><b>Aasif</b> ❤️</p>
-</div>
+<!-- STEP 2: WELCOME -->
+<section class="screen" id="screen2">
+  <div class="content">
+    <div class="sparkles">✨ 🌸 ✨</div>
+    <div class="heart">💗</div>
+    <h1>Happy Birthday!</h1>
+    <p>
+      Today is a special day, and this little surprise
+      was made to bring a smile to your face.
+    </p>
+    <p class="small-text">A little journey of memories and love awaits...</p>
+  </div>
+  <div class="navigation">
+    <span></span>
+    <span class="step-count">2 / 6</span>
+    <button onclick="nextStep(3)">Next →</button>
+  </div>
 </section>
-</main>
+
+<!-- STEP 3: PHOTOS -->
+<section class="screen" id="screen3">
+  <div class="content">
+    <h2>Our Little Memories 📸</h2>
+    <p class="small-text">Every picture holds a little memory. 💗</p>
+
+    <div class="photo-grid">
+      <img src="./IMG-20260617-WA0014.jpg" alt="Memory 1">
+      <img src="./IMG-20260627-WA0030.jpg" alt="Memory 2">
+      <img src="./IMG-20260723-WA0022.jpg" alt="Memory 3">
+      <img src="./Picsart_26-12-02_12-29-42-480~2.png" alt="Memory 4">
+      <img src="./file_00000000a22071fabbc53225d21a0259.png" alt="Memory 5">
+    </div>
+  </div>
+  <div class="navigation">
+    <button class="back-button" onclick="nextStep(2)">← Back</button>
+    <span class="step-count">3 / 6</span>
+    <button onclick="nextStep(4)">Next →</button>
+  </div>
+</section>
+
+<!-- STEP 4: MUSIC -->
+<section class="screen" id="screen4">
+  <div class="content">
+    <div class="music-note">🎶</div>
+    <h2>A Little Birthday Melody</h2>
+    <p>
+      Let this song make this little moment
+      even more special. 💕
+    </p>
+
+    <audio id="song" controls loop preload="auto">
+      <source
+        src="./Annakiliye%20-%20smith%20asher%20ft.%20dheekshitha%20edit%20audio.mp3"
+        type="audio/mpeg"
+      >
+      Your browser does not support audio.
+    </audio>
+
+    <p class="small-text">
+      If the music doesn't start, press play above.
+    </p>
+  </div>
+  <div class="navigation">
+    <button class="back-button" onclick="nextStep(3)">← Back</button>
+    <span class="step-count">4 / 6</span>
+    <button onclick="nextStep(5)">Next →</button>
+  </div>
+</section>
+
+<!-- STEP 5: CAKE -->
+<section class="screen" id="screen5">
+  <div class="content">
+    <h2>Make a Wish! 🎂</h2>
+    <p>Close your eyes and make a beautiful wish...</p>
+
+    <div class="cake" id="cake">
+      <div class="candle">
+        <div class="flame"></div>
+      </div>
+      <div class="cake-top"></div>
+      <div class="cake-base"></div>
+      <div class="plate"></div>
+    </div>
+
+    <button id="blowButton" type="button">
+      Blow the candles 💨
+    </button>
+    <p class="cake-message" id="cakeMessage"></p>
+  </div>
+  <div class="navigation">
+    <button class="back-button" onclick="nextStep(4)">← Back</button>
+    <span class="step-count">5 / 6</span>
+    <button onclick="nextStep(6)">Next →</button>
+  </div>
+</section>
+
+<!-- STEP 6: LETTER AND FINAL MESSAGE -->
+<section class="screen" id="screen6">
+  <div class="content">
+    <h2>A Little Letter For You 💌</h2>
+
+    <div class="letter">
+      <p>On your special day, I hope you know how precious you are. 💗</p>
+
+      <p>
+        Every little memory deserves to be treasured,
+        every smile deserves to last, and every beautiful
+        wish deserves to come true.
+      </p>
+
+      <p>
+        May this new chapter bring you endless reasons
+        to smile, gentle moments to remember, and happiness
+        in even the smallest things.
+      </p>
+
+      <p>
+        Keep being your lovely self.
+        You deserve the sweetest things in life. 🌸
+      </p>
+
+      <p style="text-align:right">
+        With lots of love, 💕
+      </p>
+    </div>
+
+    <div style="margin-top:20px">
+      <div class="final-heart">💖</div>
+      <h2>One Last Thing...</h2>
+      <p>
+        May your birthday be as beautiful as your smile.
+        Here's to more memories, more laughter,
+        and endless happiness.
+      </p>
+      <h2>Happy Birthday! 🌷</h2>
+    </div>
+  </div>
+
+  <div class="navigation">
+    <button class="back-button" onclick="nextStep(5)">← Back</button>
+    <span class="step-count">6 / 6</span>
+    <button onclick="nextStep(2)">Replay ↻</button>
+  </div>
+</section>
+
 <script>
-function unlock(){
- if(document.getElementById('pass').value==='1213'){
- document.getElementById('lock').classList.add('hidden');
- document.getElementById('surprise').classList.remove('hidden');
- }else{
- document.getElementById('error').textContent='Wrong password. Try again 💗';
- }
+let currentStep = 1;
+
+function nextStep(step) {
+  document.querySelectorAll(".screen").forEach(function(screen) {
+    screen.classList.remove("active");
+  });
+
+  const target = document.getElementById("screen" + step);
+
+  if (target) {
+    target.classList.add("active");
+    currentStep = step;
+  }
+
+  if (step === 4) {
+    const song = document.getElementById("song");
+
+    if (song.paused) {
+      song.play().catch(function() {
+        // The visitor can press the visible play control.
+      });
+    }
+  }
 }
-function start(){
- const song=document.getElementById('song');
- song.play().catch(()=>{});
-}
-function blow(){
- document.getElementById('cake').textContent='🎂✨';
- document.getElementById('cakeNote').textContent='Wish made! May it come true! 💗';
-}
+
+document.getElementById("passwordForm").addEventListener(
+  "submit",
+  function(event) {
+    event.preventDefault();
+
+    const password = document.getElementById("pass");
+
+    if (password.value === "1213") {
+      nextStep(2);
+
+      const song = document.getElementById("song");
+      song.play().catch(function() {
+        // Music controls remain available if autoplay is blocked.
+      });
+    } else {
+      password.value = "";
+      password.focus();
+    }
+  }
+);
+
+document.getElementById("blowButton").addEventListener(
+  "click",
+  function() {
+    document.getElementById("cake").classList.add("blown");
+    document.getElementById("cakeMessage").textContent =
+      "Your wish is on its way! 💗✨";
+  }
+);
 </script>
+
 </body>
 </html>
